@@ -1,5 +1,5 @@
 """
-workers.py — безкоштовні ШІ-помічники для роботи з текстом (Mistral, Groq, OpenRouter).
+workers.py — додаткові ШІ-помічники для роботи з текстом (DeepSeek, Mistral, Groq, OpenRouter).
 Кожен окремо шукає моменти в розшифровці, потім голоси додаються до вибору Gemini, який лишається головним.
 Ключі: tools/ai_keys.txt, рядки «назва=ключ» (секрет, нікому не показувати).
 
@@ -15,6 +15,7 @@ from pathlib import Path
 
 KEYS = Path(__file__).resolve().parent / "ai_keys.txt"
 WHO = {  # адреса, моделі по черзі, скільки символів тексту за раз (0 = без поділу)
+    "deepseek": ("https://api.deepseek.com", ["deepseek-v4-pro", "deepseek-flash"], 0),
     "mistral": ("https://api.mistral.ai/v1", ["mistral-medium-latest", "mistral-small-latest"], 0),
     "groq": ("https://api.groq.com/openai/v1", ["openai/gpt-oss-120b", "openai/gpt-oss-20b"], 16000),
     "openrouter": ("https://openrouter.ai/api/v1", ["openrouter/free"], 0),

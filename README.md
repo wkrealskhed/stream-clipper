@@ -57,7 +57,7 @@ Requires Python 3.10+, Windows, and optionally an NVIDIA GPU.
 1. `pip install -r requirements.txt`
 2. Put `ffmpeg.exe`, `ffprobe.exe` and [TwitchDownloaderCLI](https://github.com/lay295/TwitchDownloader) into `tools/`, and the Anton and Oswald fonts into `tools/fonts/`.
 3. Copy `tools/config.example.json` to `tools/config.json` and set webcam positions.
-4. Put your own Gemini key into `tools/gemini_key.txt`, optionally add Mistral, Groq or OpenRouter keys to `tools/ai_keys.txt` (`name=key`, one per line), then run `python tools/tg.py setup` and `python tools/live.py login`.
+4. Put your own Gemini key into `tools/gemini_key.txt`, optionally add DeepSeek, Mistral, Groq or OpenRouter keys to `tools/ai_keys.txt` (`name=key`, one per line), then run `python tools/tg.py setup` and `python tools/live.py login`.
 5. Edit `tools/campaigns/example.json` and start `python tools/menu.py`.
 
 Keys and tokens stay in local files excluded by `.gitignore`.

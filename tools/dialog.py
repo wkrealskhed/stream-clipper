@@ -104,8 +104,11 @@ def transcript(chan, vid, a, b):
     return lines
 
 
+MAIN = {"gemini", "deepseek"}  # на перевіреній вручну годині разом знайшли всі 5 моментів із 5
+
+
 def ask(chan, lines):
-    """Gemini завжди головний. Помічники (якщо є ключі) додають голоси; момент без Gemini беремо, лише коли згодні двоє."""
+    """Вибирають Gemini і DeepSeek. Решта (якщо є ключі) лише додають голоси; без головних момент беремо, коли згодні двоє."""
     camp = campaign.load()
     prompt = lambda t: ASK.format(chan=chan, rules=camp["rules"], text=t)
     votes = {}
@@ -122,7 +125,7 @@ def ask(chan, lines):
     if not votes:
         return main_votes
     both = workers.merge({"gemini": [m for m in main_votes if isinstance(m, dict) and workers.good(m, lines)], **votes})
-    return [m for m in both if "gemini" in m["by"] or len(m["by"]) > 1]
+    return [m for m in both if MAIN & set(m["by"]) or len(m["by"]) > 1]
 
 
 def gemini(text):
