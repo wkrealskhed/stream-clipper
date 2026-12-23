@@ -151,11 +151,14 @@ def buttons(sec, many, d=None):
     rows = {"new": [[{"text": "✅ Беру", "callback_data": "keep"}, drop]],
             "hook": [[{"text": "Лишити без напису", "callback_data": "nohook"}, drop]],
             "ready": [[{"text": "📤 Опублікував", "callback_data": "post"}], [{"text": "✏️ Змінити напис", "callback_data": "rehook"}, drop]]}[sec]
+    if d and sec == "ready" and tg.post_text(d):  # натиснув — текст уже в буфері телефона
+        rows = [[{"text": "📋 Скопіювати опис", "copy_text": {"text": tg.post_text(d)[:256]}}]] + rows
     if d and sec == "hook" and ideas(d):
         rows = [[{"text": f"{i + 1}", "callback_data": f"h:{i}"} for i in range(len(ideas(d)))] + [{"text": "🔄 Інші", "callback_data": "h:new"}]] + rows
     import clipper
     found = list(load(d / "mates.json", {}).get("found", {})) if d else []
-    if found:
+    import campaign
+    if found and campaign.load(campaign.of(d)).get("teams"):
         on = (d / ".duo").read_text(encoding="utf-8").split() if (d / ".duo").exists() else []
         row = [{"text": ("✅ " if n in on else "➕ ") + n, "callback_data": f"m:{n}"} for n in found]
         rows = rows + [row[k:k + 2] for k in range(0, len(row), 2)]
@@ -779,6 +782,8 @@ def orders():
                 os.replace(d / "hook.txt", d / "hook_old.txt")
         elif kind == "note":
             (d / "note.txt").write_text(arg, encoding="utf-8")
+        elif kind == "post":  # опис під відео
+            (d / "post.txt").write_text(arg.strip()[:256], encoding="utf-8")
         elif kind == "hooks":
             (d / "hooks.json").unlink(missing_ok=True)
             jobs.put(("hooks", src, None))

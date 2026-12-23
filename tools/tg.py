@@ -119,6 +119,14 @@ def rank(d: Path) -> int:
     return {"🟢": 0, "🔴": 2}.get(t, 1)
 
 
+def post_text(d: Path) -> str:
+    """Готовий опис під відео (post.txt), а якщо його ще немає — лише хештеги кампанії."""
+    if (d / "post.txt").exists():
+        return (d / "post.txt").read_text(encoding="utf-8").strip()
+    import campaign
+    return campaign.load(campaign.of(d)).get("hashtag", "")
+
+
 def caption(d: Path) -> str:
     hook = (d / "hook.txt").read_text(encoding="utf-8").strip().replace("*", "") if (d / "hook.txt").exists() else ""
     note = (d / "note.txt").read_text(encoding="utf-8").strip() if (d / "note.txt").exists() else ""
@@ -126,7 +134,7 @@ def caption(d: Path) -> str:
     duo = f"👥 {source(d).split('_')[0]} + {(d / '.duo').read_text(encoding='utf-8').replace(' ', ' + ')}" if (d / ".duo").exists() else ""
     cut = (d / ".punched").read_text(encoding="utf-8").strip() if (d / ".punched").exists() else ""
     parts = [f"📁 {d.name}   ⭐ {score(d)}/10", check, duo, f"✂️ {cut}" if cut else "", f"⚠️ {note}" if note else "", f"🎬 {info(d, 'Що відбувається')}",
-             f"🔤 Напис: {hook}" if hook else "", f"#️⃣ {info(d, 'Кампанія')}" if info(d, "Кампанія") else ""]
+             f"🔤 Напис: {hook}" if hook else "", f"📝 Опис: {post_text(d)}" if hook and post_text(d) else "", f"#️⃣ {info(d, 'Кампанія')}" if info(d, "Кампанія") else ""]
     return "\n".join(p for p in parts if p)[:900]
 
 
