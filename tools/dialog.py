@@ -222,5 +222,12 @@ def listen(chan, vid, a, b):
 
 if __name__ == "__main__" and sys.argv[1:2] == ["listen"]:
     listen(sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5]))
+elif __name__ == "__main__" and sys.argv[1:2] == ["vote"]:  # порівняти помічників і Gemini на готовій розшифровці
+    import workers
+    talk = json.loads(open(sys.argv[3], encoding="utf-8").read())
+    q = lambda t: ASK.format(chan=sys.argv[2], rules=campaign.load()["rules"], text=t)
+    res = workers.find(talk, q)
+    res["gemini"] = gemini(q("\n".join(f"{t} {s}" for t, s in talk)))
+    (WORK / "votes.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 elif __name__ == "__main__":
     main([c.lower() for c in sys.argv[1:]])

@@ -293,7 +293,13 @@ def do_job(kind, src, arg):
         return
     if kind == "workers":  # перевірка безкоштовних ШІ-помічників
         import workers
-        log("помічники", workers.status())
+        if not arg:
+            log("помічники", workers.status())
+            return
+        # проба на готовій розшифровці: arg = [файл у .work, профіль] → .work/votes.json
+        r = subprocess.run([sys.executable, str(WORK.parent / "tools" / "dialog.py"), "vote", src, str(WORK / arg[0])],
+                           env={**os.environ, "CLIP_CAMP": arg[1], "PYTHONIOENCODING": "utf-8"}, capture_output=True, text=True, encoding="utf-8", errors="ignore")
+        log("голоси", src, r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()[-600:].replace("\n", " | "))
         return
     if kind == "listen":  # src = канал, arg = [запис, від, до (секунди), профіль]
         r = subprocess.run([sys.executable, str(WORK.parent / "tools" / "dialog.py"), "listen", src, arg[0], str(arg[1]), str(arg[2])],
