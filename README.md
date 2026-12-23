@@ -4,6 +4,10 @@ Finds the best moments in Twitch recordings, turns them into vertical 9:16 clips
 
 I built it for my own short-form video workflow. It runs on a Windows laptop with an NVIDIA GPU.
 
+![Stream recording on the left, finished vertical clip on the right](docs/demo.gif)
+
+*Webcam and gameplay are cropped and stacked automatically, subtitles come from speech recognition. Footage: Twitch streamer l1nkerw, used with permission.*
+
 ## How it works
 
 ```mermaid
