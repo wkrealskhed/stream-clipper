@@ -43,7 +43,7 @@ LAUGH = re.compile(
 NOISE = re.compile(r"gifted a tier|gifted \d+ |subscribed (at|with)|is gifting|cheer\d+|converted from a follower", re.I)
 BOTS = {"nightbot", "streamelements", "moobot", "fossabot", "streamlabs", "sery_bot", "wizebot", "botrixoficial"}
 HYPE = re.compile(
-    r"\b(pog+|poggers|pogu|w+|holy|omg|insane|clip ?it|clipped|no way|nahh+|sheesh|goat)\b|🔥|😱",
+    r"\b(pog+|poggers|pogu|w+|holy|omg|insane|WTF+|clip ?it|clipped|no way|no shot|nahh+|sheesh|goat)\b|🔥|😱",
     re.I)
 
 
