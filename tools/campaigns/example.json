@@ -1,0 +1,24 @@
+{
+  "name": "Назва кампанії",
+  "hashtag": "#хештег",
+  "deadline": "до коли подавати",
+  "game": "",
+  "channels": [
+    "логін1",
+    "логін2"
+  ],
+  "top": [
+    "логін1"
+  ],
+  "min_score": 6,
+  "min_score_other": 9,
+  "vod_window_utc": [
+    "2026-01-01T00:00:00",
+    "2026-01-31T23:59:59"
+  ],
+  "rules": "Campaign: <що за кампанія>. Accept only <яке відео підходить>. Not eligible: <що заборонено>.\nClips must not <заборони з брифу>.\nBest clips (score 8-10): <що найкраще>.\nIn what_happens_uk always name WHO talks to WHOM.\nA good short clip is understandable within 2 seconds without prior context.",
+  "signs": "Що на екрані доводить, що кадри підходять, і що доводить протилежне.",
+  "text_rules": "Правила для напису на відео.",
+  "ai_hooks": false,
+  "ai_hooks_note": "true лише якщо кампанія дозволяє ШІ-варіанти напису на відео"
+}

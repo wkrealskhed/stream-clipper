@@ -1,0 +1,29 @@
+# secrets: never commit
+tools/gemini_key.txt
+tools/ai_keys.txt
+tools/telegram.json
+tools/twitch_app.json
+tools/twitch_token.json
+tools/accounts.json
+.env
+
+# local settings and state
+tools/config.json
+tools/campaign.txt
+tools/gemini_model.txt
+tools/gemini_dead.txt
+tools/version.json
+tools/campaigns/*
+!tools/campaigns/example.json
+.work/
+
+# media and binaries
+raw/
+ready/
+rejected/
+*.mp4
+*.exe
+tools/fonts/
+
+__pycache__/
+.pytest_cache/

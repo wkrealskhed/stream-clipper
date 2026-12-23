@@ -1,0 +1,5 @@
+{
+ "_cam_share": 0.5,
+ "streamer1": { "cam": [12, 292, 466, 252], "face": 0.56 },
+ "streamer2": { "cam": null }
+}
