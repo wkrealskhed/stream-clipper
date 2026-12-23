@@ -105,14 +105,28 @@ def transcript(chan, vid, a, b):
 
 
 def ask(chan, lines):
+    """Gemini завжди головний. Помічники (якщо є ключі) додають голоси; момент без Gemini беремо, лише коли згодні двоє."""
     camp = campaign.load()
+    prompt = lambda t: ASK.format(chan=chan, rules=camp["rules"], text=t)
+    votes = {}
     if not camp.get("client"):  # безкоштовні сервіси можуть вчитись на тексті, тому розмови клієнтів їм не даємо
         import workers
-        got = workers.find(lines, lambda t: ASK.format(chan=chan, rules=camp["rules"], text=t))
-        if got is not None:
-            return got
-    text = "\n".join(f"{t} {s}" for t, s in lines)
-    body = {"contents": [{"parts": [{"text": ASK.format(chan=chan, rules=campaign.load()["rules"], text=text)}]}],
+        votes = workers.find(lines, prompt)
+    try:
+        main_votes = gemini(prompt("\n".join(f"{t} {s}" for t, s in lines)))
+    except RuntimeError as e:
+        if not votes:
+            raise
+        print(f"    {e}; рахую голоси помічників")
+        return workers.merge(votes)
+    if not votes:
+        return main_votes
+    both = workers.merge({"gemini": [m for m in main_votes if isinstance(m, dict) and workers.good(m, lines)], **votes})
+    return [m for m in both if "gemini" in m["by"] or len(m["by"]) > 1]
+
+
+def gemini(text):
+    body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"response_mime_type": "application/json", "temperature": 0.3}}
     last = None
     for m in list(review.models()):

@@ -1,6 +1,6 @@
 """
 workers.py — безкоштовні ШІ-помічники для роботи з текстом (Mistral, Groq, OpenRouter).
-Кожен окремо шукає моменти в розшифровці, потім голоси зводяться разом. Жоден не відповів — працює Gemini.
+Кожен окремо шукає моменти в розшифровці, потім голоси додаються до вибору Gemini, який лишається головним.
 Ключі: tools/ai_keys.txt, рядки «назва=ключ» (секрет, нікому не показувати).
 
   python workers.py      хто підключений і чи відповідає
@@ -102,11 +102,11 @@ def merge(votes: dict) -> list:
     return sorted(groups, key=lambda g: -g["score"])
 
 
-def find(lines: list, prompt) -> list | None:
-    """prompt(текст) → запит. None = ніхто не відповів, хай працює Gemini."""
+def find(lines: list, prompt) -> dict:
+    """prompt(текст) → запит. Повертає {хто: моменти}; порожньо, якщо немає ключів або ніхто не відповів."""
     team = list(keys())
     if not team or not lines:
-        return None
+        return {}
 
     def go(who):
         try:
@@ -116,10 +116,9 @@ def find(lines: list, prompt) -> list | None:
             return who, None
     with ThreadPoolExecutor(len(team)) as ex:
         votes = {w: r for w, r in ex.map(go, team) if r is not None}
-    if not votes:
-        return None
-    print("    " + ", ".join(f"{w}: {len(r)}" for w, r in votes.items()))
-    return merge(votes)
+    if votes:
+        print("    " + ", ".join(f"{w}: {len(r)}" for w, r in votes.items()))
+    return votes
 
 
 def status() -> str:
